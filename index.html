@@ -25,6 +25,18 @@ section{padding:77px 0}.section-top{display:flex;justify-content:space-between;a
 @media(max-width:680px){.cr-grid,.cr-sim-grid{grid-template-columns:minmax(0,1fr)}.cr-rules{grid-template-columns:1fr 1fr}.cr-toolbar>div:first-child{flex-basis:100%}.cr-search{min-width:100%}.cr-bar-row{grid-template-columns:90px minmax(0,1fr) 78px;gap:5px}.cr-results strong{font-size:20px}.cr-history-kpi{text-align:left}.contact-v15{padding:34px 0}.contact-v15 h2{font-size:29px}.contact-links{width:100%;gap:8px}.contact-links a{width:100%;overflow-wrap:anywhere}.cr-pagination{justify-content:space-between}}
 
 </style>
+<style>
+#hc-privacy-panel[hidden],#hc-privacy-preferences[hidden]{display:none!important}
+#hc-privacy-panel{position:fixed;z-index:100;bottom:16px;right:16px;width:min(430px,calc(100% - 32px));padding:16px 18px;background:#fff;color:#17283a;border:1px solid #d9d4c7;border-left:3px solid #c6a46b;box-shadow:0 5px 24px #101e2e22;font:13px/1.5 var(--sans)}
+#hc-privacy-panel strong{display:block;font-size:15px;margin-bottom:4px}
+#hc-privacy-panel p{margin:0 0 8px}
+#hc-privacy-panel a{text-decoration:underline}
+.hc-privacy-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hc-privacy-actions button{flex:1;min-width:130px;border:1px solid #101e2e;padding:8px 10px;cursor:pointer;font:600 12px var(--sans);background:#101e2e;color:white}
+.hc-privacy-actions button:first-child{background:white;color:#101e2e}
+#hc-privacy-preferences{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left}
+@media(max-width:560px){#hc-privacy-panel{bottom:8px;right:8px;width:calc(100% - 16px);padding:12px}.hc-privacy-actions button{min-width:110px}}
+</style>
 </head>
 <body id="inicio">
 <header class="header"><div class="wrap header-inner"><a href="#inicio" class="brand" aria-label="Henrique Calderón, início"><span class="mark">HC</span><span>Henrique Calderón<small>Executive Portfolio</small></span></a><button type="button" class="menu" id="menu" aria-controls="nav" aria-expanded="false">Menu</button><nav class="nav" id="nav" aria-label="Navegação principal"><a href="#sobre">Perfil</a><a href="#gestao">Modelo de Gestão</a><a href="#experiencia">Experiência</a><a href="#cases">Cases</a><a href="#lab">Finance Lab</a><a href="#contato">Contato</a></nav></div></header>
@@ -93,7 +105,7 @@ section{padding:77px 0}.section-top{display:flex;justify-content:space-between;a
 <p class="cf-footnote">Empresa, clientes, títulos e histórico integralmente fictícios. Este laboratório é independente do Cash Flow Intelligence: não transfere valores automaticamente entre os sistemas. Simulações locais e temporárias.</p>
 </div></section>
 <section id="contato" class="contact-v15"><div class="wrap"><div><div class="section-kicker">Contato</div><h2>Vamos conversar?</h2><p>Um espaço para troca de experiências, conhecimento e conexões sobre finanças corporativas, estratégia, liderança e inovação.</p></div><div class="contact-links"><a href="mailto:henrique@henriquecalderon.com.br"><small>E-mail</small>henrique@henriquecalderon.com.br</a><a href="https://wa.me/5561996057578" target="_blank" rel="noopener noreferrer"><small>WhatsApp</small>+55 (61) 99605-7578</a></div></div></section>
-</main><footer class="foot"><div class="wrap"><span>© 2026 Henrique Calderón · Portfólio executivo</span><a href="#inicio">Voltar ao início ↑</a></div></footer>
+</main><footer class="foot"><div class="wrap"><span>© 2026 Henrique Calderón · Portfólio executivo</span><button type="button" id="hc-privacy-preferences">Preferências de privacidade</button><a href="#inicio">Voltar ao início ↑</a></div></footer>
 <script>const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const b=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(b));nav.classList.toggle('open',b)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));</script>
 <script>
 (()=>{
@@ -255,5 +267,100 @@ const a=aggregate(rows);$('cr-preview-balance').textContent='R$ '+num(a.balance/
 $('cr-preview-bars').innerHTML=a.aging.map((v,i)=>'<div class="mini-row"><span>'+age[i].replace(' dias','d')+'</span><div class="mini-bar"><i style="width:'+v/a.balance*100+'%;background:'+colors[i]+'"></i></div></div>').join('');
 })();
 
+</script>
+<aside id="hc-privacy-panel" hidden aria-label="Preferências de privacidade">
+<strong>Privacidade e estatísticas</strong>
+<p>Usamos o Google Analytics, se você permitir, para medir visitas, origem aproximada, dispositivos e interações com o portfólio. O site funciona normalmente sem essa coleta. Você pode alterar sua escolha no rodapé. <a href="https://policies.google.com/privacy?hl=pt-BR" target="_blank" rel="noopener noreferrer">Privacidade do Google</a>.</p>
+<div class="hc-privacy-actions"><button type="button" id="hc-privacy-reject">Não permitir</button><button type="button" id="hc-privacy-accept">Permitir estatísticas</button></div></aside>
+<script>
+(function(){
+  'use strict';
+  const ID='G-VRQN6L5S08', KEY='hc_analytics_consent_v1';
+  const get=id=>document.getElementById(id);
+  const panel=get('hc-privacy-panel'), prefs=get('hc-privacy-preferences');
+  let enabled=false, loaded=false, observer=null;
+  const seen=new Set();
+  function saved(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function save(value){try{localStorage.setItem(KEY,value)}catch(e){}}
+  function clearCookies(){
+    for(const part of document.cookie.split(';')){
+      const name=part.split('=')[0].trim();
+      if(!/^_ga(?:_|$)/.test(name))continue;
+      for(const domain of ['', 'henriquecalderon.com.br', location.hostname]){
+        document.cookie=name+'=; Max-Age=0; path=/'+(domain?'; domain='+domain:'');
+      }
+    }
+  }
+  function event(name){if(enabled&&typeof window.gtag==='function')window.gtag('event',name);}
+  function observeSections(){
+    if(!('IntersectionObserver' in window))return;
+    if(observer)observer.disconnect();
+    observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!enabled||!entry.isIntersecting||seen.has(entry.target.id))continue;
+        seen.add(entry.target.id);
+        event(entry.target.id==='cases'?'view_cases':'view_finance_lab');
+        observer.unobserve(entry.target);
+      }
+    },{threshold:0.15});
+    for(const id of ['cases','lab'])if(get(id)&&!seen.has(id))observer.observe(get(id));
+  }
+  function enable(){
+    if(enabled)return;
+    enabled=true;
+    window['ga-disable-'+ID]=false;
+    if(!loaded){
+      loaded=true;
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=function(){window.dataLayer.push(arguments)};
+      window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+      window.gtag('js',new Date());
+      window.gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:true});
+      const tag=document.createElement('script');
+      tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+      document.head.appendChild(tag);
+    }else{
+      window.gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    }
+    observeSections();
+  }
+  function disable(){
+    enabled=false;
+    window['ga-disable-'+ID]=true;
+    if(observer)observer.disconnect();
+    if(loaded)window.gtag('consent','update',{analytics_storage:'denied'});
+    clearCookies();
+  }
+  get('hc-privacy-accept').addEventListener('click',()=>{save('yes');enable();panel.hidden=true;});
+  get('hc-privacy-reject').addEventListener('click',()=>{save('no');disable();panel.hidden=true;});
+  prefs.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden)get('hc-privacy-reject').focus();});
+  const buttons={
+    'cf-launch':'open_cash_flow','cr-launch':'open_credit_collection',
+    'cf-delay':'cash_flow_interaction','cf-extra':'cash_flow_interaction',
+    'cf-new':'cash_flow_interaction','cf-clear':'cash_flow_interaction',
+    'cr-reset-sim':'credit_collection_interaction','cr-clear-actions':'credit_collection_interaction'
+  };
+  document.addEventListener('click',e=>{
+    const el=e.target.closest('button,a');if(!el)return;
+    if(buttons[el.id])event(buttons[el.id]);
+    else if(el.matches('#cash-lab [data-mode], #cash-lab [data-edit], #cash-lab [data-delete]'))event('cash_flow_interaction');
+    else if(el.matches('#credit-lab [data-cr-action], #credit-lab [data-cr-age], #credit-lab [data-cr-client]'))event('credit_collection_interaction');
+    else if(el.matches('a[href^="mailto:"]'))event('contact_email');
+    else if(el.matches('a[href^="https://wa.me/"]'))event('contact_whatsapp');
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.matches('#cash-lab select,#cash-lab #cf-enable'))event('cash_flow_interaction');
+    else if(e.target.matches('#credit-lab select,#credit-lab #cr-rate'))event('credit_collection_interaction');
+  });
+  document.addEventListener('submit',e=>{if(e.target.id==='cf-form')event('cash_flow_interaction');});
+  // Local previews never send analytics or store consent from file://.
+  if(location.protocol!=='https:'||!['henriquecalderon.com.br','www.henriquecalderon.com.br'].includes(location.hostname)){
+    panel.hidden=true;prefs.hidden=true;return;
+  }
+  const choice=saved();
+  if(choice==='yes'){panel.hidden=true;enable();}
+  else if(choice==='no'){panel.hidden=true;disable();}
+  else panel.hidden=false;
+})();
 </script>
 </body></html>
