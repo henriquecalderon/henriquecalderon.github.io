@@ -37,6 +37,24 @@ section{padding:77px 0}.section-top{display:flex;justify-content:space-between;a
 #hc-privacy-preferences{background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;padding:0;text-align:left}
 @media(max-width:560px){#hc-privacy-panel{bottom:8px;right:8px;width:calc(100% - 16px);padding:12px}.hc-privacy-actions button{min-width:110px}}
 </style>
+<style>
+.contact-v20{padding:48px 0 42px}
+.contact-v20 .wrap{display:grid;gap:24px;align-items:initial}
+.contact-v20 .contact-links{width:100%;display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch;border-top:1px solid #d2c9b8;border-bottom:1px solid #d2c9b8}
+.contact-v20 .contact-links a{display:flex;flex-direction:row;align-items:center;gap:12px;background:transparent;border:0;border-right:1px solid #d2c9b8;padding:17px 19px;min-height:74px;width:auto;min-width:0;transition:background .18s}
+.contact-v20 .contact-links a:first-child{padding-left:0}
+.contact-v20 .contact-links a:last-child{border-right:0}
+.contact-v20 .contact-links a:hover{background:#ffffff6b;border-color:#d2c9b8}
+.contact-v20 .contact-copy{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.55;overflow-wrap:anywhere;font-size:14px}
+.contact-v20 .contact-copy small{color:#526272;font-size:11px;font-weight:550}
+.contact-v20 .contact-symbol{color:#92713b;font-size:25px;width:25px;flex:0 0 25px;line-height:1;text-align:center}
+.contact-v20 .contact-in{font-family:Arial,sans-serif;font-weight:700;font-size:19px}
+.contact-v20 .contact-message{position:relative;border:1.5px solid #92713b;border-radius:7px;font-size:14px;line-height:17px;height:19px;letter-spacing:-1px}
+.contact-v20 .contact-message:after{content:'';position:absolute;left:5px;bottom:-4px;width:5px;height:5px;border-left:1.5px solid #92713b;transform:skewY(-38deg);background:#eeeae2}
+.contact-v20 .contact-arrow{font-size:17px;color:#92713b;flex:none}
+@media(max-width:860px){.contact-v20 .contact-links{grid-template-columns:1fr}.contact-v20 .contact-links a,.contact-v20 .contact-links a:first-child{padding:14px 5px;border-right:0;border-bottom:1px solid #d2c9b8;min-height:62px}.contact-v20 .contact-links a:last-child{border-bottom:0}}
+@media(max-width:560px){.contact-v20{padding:34px 0}.contact-v20 .wrap{gap:19px}.contact-v20 .contact-copy{font-size:13px}}
+</style>
 </head>
 <body id="inicio">
 <header class="header"><div class="wrap header-inner"><a href="#inicio" class="brand" aria-label="Henrique Calderón, início"><span class="mark">HC</span><span>Henrique Calderón<small>Executive Portfolio</small></span></a><button type="button" class="menu" id="menu" aria-controls="nav" aria-expanded="false">Menu</button><nav class="nav" id="nav" aria-label="Navegação principal"><a href="#sobre">Perfil</a><a href="#gestao">Modelo de Gestão</a><a href="#experiencia">Experiência</a><a href="#cases">Cases</a><a href="#lab">Finance Lab</a><a href="#contato">Contato</a></nav></div></header>
@@ -104,7 +122,15 @@ section{padding:77px 0}.section-top{display:flex;justify-content:space-between;a
 <details class="cf-explain"><summary>Critérios de rating e priorização</summary><p>Rating demonstrativo: A = atraso até 30 dias, B = 31–60 dias, C = acima de 60 dias (pior atraso entre os títulos do cliente). Prioridade = atraso do título + exposição do título em R$ mil ÷ 5 + bônus de risco C (30 pontos) ou B (10 pontos). Não é um modelo estatístico de risco de crédito ou de decisão automatizada por IA.</p><p>Registrar uma ação somente altera o status visual da fila nesta sessão. Nenhum e-mail, mensagem, boleto ou cobrança real é enviado.</p></details></div>
 <p class="cf-footnote">Empresa, clientes, títulos e histórico integralmente fictícios. Este laboratório é independente do Cash Flow Intelligence: não transfere valores automaticamente entre os sistemas. Simulações locais e temporárias.</p>
 </div></section>
-<section id="contato" class="contact-v15"><div class="wrap"><div><div class="section-kicker">Contato</div><h2>Vamos conversar?</h2><p>Um espaço para troca de experiências, conhecimento e conexões sobre finanças corporativas, estratégia, liderança e inovação.</p></div><div class="contact-links"><a href="mailto:henrique@henriquecalderon.com.br"><small>E-mail</small>henrique@henriquecalderon.com.br</a><a href="https://wa.me/5561996057578" target="_blank" rel="noopener noreferrer"><small>WhatsApp</small>+55 (61) 99605-7578</a></div></div></section>
+<section id="contato" class="contact-v15 contact-v20">
+<div class="wrap">
+<div class="contact-heading"><div class="section-kicker">Contato &amp; conexões</div><h2>Vamos conversar?</h2><p>Um espaço para troca de experiências e conexões sobre finanças corporativas, estratégia, liderança e inovação.</p></div>
+<div class="contact-links">
+<a href="mailto:henrique@henriquecalderon.com.br"><span class="contact-symbol" aria-hidden="true">✉</span><span class="contact-copy"><small>E-mail</small><span>henrique@henriquecalderon.com.br</span></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a href="https://wa.me/5561996057578" target="_blank" rel="noopener noreferrer"><span class="contact-symbol contact-message" aria-hidden="true">· · ·</span><span class="contact-copy"><small>WhatsApp</small><span>+55 (61) 99605-7578</span></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+<a href="https://www.linkedin.com/in/henrique-calder%C3%B3n-a9031a47/" target="_blank" rel="noopener noreferrer" id="hc-linkedin-contact"><span class="contact-symbol contact-in" aria-hidden="true">in</span><span class="contact-copy"><small>LinkedIn</small><span>Conecte-se comigo</span></span><span class="contact-arrow" aria-hidden="true">↗</span></a>
+</div>
+</div></section>
 </main><footer class="foot"><div class="wrap"><span>© 2026 Henrique Calderón · Portfólio executivo</span><button type="button" id="hc-privacy-preferences">Preferências de privacidade</button><a href="#inicio">Voltar ao início ↑</a></div></footer>
 <script>const menu=document.getElementById('menu'),nav=document.getElementById('nav');menu.addEventListener('click',()=>{const b=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(b));nav.classList.toggle('open',b)});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));</script>
 <script>
@@ -347,6 +373,7 @@ $('cr-preview-bars').innerHTML=a.aging.map((v,i)=>'<div class="mini-row"><span>'
     else if(el.matches('#credit-lab [data-cr-action], #credit-lab [data-cr-age], #credit-lab [data-cr-client]'))event('credit_collection_interaction');
     else if(el.matches('a[href^="mailto:"]'))event('contact_email');
     else if(el.matches('a[href^="https://wa.me/"]'))event('contact_whatsapp');
+    else if(el.id==='hc-linkedin-contact')event('contact_linkedin');
   });
   document.addEventListener('change',e=>{
     if(e.target.matches('#cash-lab select,#cash-lab #cf-enable'))event('cash_flow_interaction');
